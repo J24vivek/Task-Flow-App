@@ -1,125 +1,100 @@
-# Personal To-Do App
+# Task Flow — Personal To-Do App
 
-A multi-user task management web app built for the GetFly Technologies internship
-assignment. Every user has their own account and can only see, edit, complete or
-delete their own tasks — this is enforced on the backend for every task route, not
-just hidden in the UI.
+A multi-user task manager for planning, prioritizing, and tracking personal work.
+Each account can only view and manage its own tasks; task ownership is enforced
+in the backend on every task request.
 
 ## Features
 
-- User registration, login and logout (JWT based auth)
-- Create, view, edit and delete personal tasks
-- Mark tasks complete or reopen them
-- Tasks have a title, description, priority (low/medium/high) and due date
-- Dashboard shows pending, completed and overdue task counts
-- Search tasks by title/description, filter by status and priority
-- View and update profile details, change password
-- Every task is tied to the user who created it, and the backend checks ownership
-  on every read/update/delete so one user can never touch another user's tasks
+- Register, log in, and log out with JWT authentication
+- Create, edit, delete, complete, and reopen tasks
+- Add descriptions, priorities, and due dates
+- Search tasks and filter by status or priority
+- Review pending, completed, and overdue task counts
+- Update profile details and change password
 
-## Tech Stack
+## Tech stack
 
-- Frontend: React.js, React Router, Axios
-- Backend: Node.js, Express.js
-- Database: MongoDB (Mongoose)
-- Auth: JWT + bcrypt for password hashing
+- **Frontend:** React, React Router, Axios
+- **Backend:** Node.js, Express
+- **Database:** MongoDB with Mongoose
+- **Authentication:** JWT and bcryptjs
 
-## Project Structure
+## Project structure
 
-```
+```text
 todo-app/
-  backend/     Express API, MongoDB models, JWT auth middleware
-  frontend/    React app (CRA based)
+  backend/     Express API, MongoDB models, authentication and task routes
+  frontend/    React web application
 ```
 
-## Setup
+## Run locally
+
+Requirements: Node.js and MongoDB. The included backend environment example uses
+a local MongoDB instance at `127.0.0.1:27017`.
 
 ### Backend
 
-```
+In PowerShell:
+
+```powershell
 cd backend
 npm install
-cp .env.example .env
+Copy-Item .env.example .env
 ```
 
-Fill in `.env`:
+Set a unique `JWT_SECRET` in `backend/.env`. If using MongoDB Atlas instead of
+local MongoDB, set `MONGO_URI` to your own Atlas connection string and allow
+your current IP in Atlas Network Access. Keep credentials in `.env`, never in
+`.env.example`.
 
-```
-PORT=5000
-MONGO_URI=mongodb://localhost:27017/todo-app
-JWT_SECRET=some_long_random_string
-```
+Start the API:
 
-Then run:
-
-```
+```powershell
 npm run dev
 ```
 
-The API will start on `http://localhost:5000`.
+The API listens at `http://localhost:5000`.
 
 ### Frontend
 
-```
+In a second terminal:
+
+```powershell
 cd frontend
 npm install
-cp .env.example .env
-```
-
-`.env` should point to the backend:
-
-```
-REACT_APP_API_URL=http://localhost:5000/api
-```
-
-Then run:
-
-```
+Copy-Item .env.example .env
 npm start
 ```
 
-The app opens on `http://localhost:3000`.
+The web app opens at `http://localhost:3000`.
 
-## API Overview
+## API overview
 
-| Method | Route                     | Description                         |
-|--------|---------------------------|--------------------------------------|
-| POST   | /api/auth/register        | Create a new account                 |
-| POST   | /api/auth/login           | Login, returns JWT                   |
-| GET    | /api/users/me              | Get logged in user's profile         |
-| PUT    | /api/users/me              | Update name/email                    |
-| PUT    | /api/users/me/password     | Change password                      |
-| GET    | /api/tasks                 | List tasks (supports search/status/priority query params) |
-| POST   | /api/tasks                 | Create a task                        |
-| GET    | /api/tasks/:id              | Get one task (only if it's yours)    |
-| PUT    | /api/tasks/:id              | Update a task (only if it's yours)   |
-| DELETE | /api/tasks/:id              | Delete a task (only if it's yours)   |
+| Method | Route | Description |
+|---|---|---|
+| POST | `/api/auth/register` | Create an account |
+| POST | `/api/auth/login` | Log in and receive a JWT |
+| GET | `/api/users/me` | Get the current user's profile |
+| PUT | `/api/users/me` | Update profile details |
+| PUT | `/api/users/me/password` | Change password |
+| GET | `/api/tasks` | List tasks; supports search and status/priority filters |
+| POST | `/api/tasks` | Create a task |
+| GET | `/api/tasks/:id` | Get one owned task |
+| PUT | `/api/tasks/:id` | Update an owned task |
+| DELETE | `/api/tasks/:id` | Delete an owned task |
 
-All `/api/tasks` and `/api/users` routes require an `Authorization: Bearer <token>`
-header. The backend reads the logged in user's id from the token and scopes every
-database query to that user, so there is no way to access someone else's data even
-by guessing task ids.
-
-## How private tasks are handled
-
-Each task document stores a `user` field referencing the owner. Every tasks route
-is wrapped with an `auth` middleware that verifies the JWT and attaches `req.userId`.
-All queries (`find`, `findOne`, `findOneAndDelete`, etc.) filter by both the task id
-**and** `user: req.userId`, so requesting another user's task id simply returns a
-404, not their data.
+All `/api/users` and `/api/tasks` routes require an
+`Authorization: Bearer <token>` header. Task queries are scoped to the
+authenticated user, so another user's task cannot be read or changed by
+guessing its ID.
 
 ## Screenshots
 
-The repository's existing screenshots are preserved here:
+Existing repository screenshots:
 
 ![Dashboard](https://github.com/user-attachments/assets/291bc11d-4b90-44a3-b374-7a06a56f561b)
 ![Tasks](https://github.com/user-attachments/assets/548d82cb-7b66-4962-9e03-b1b1fa0ff41b)
 ![Task details](https://github.com/user-attachments/assets/73a5c495-08e0-4d87-9d8b-b9ef459eb204)
 ![Profile](https://github.com/user-attachments/assets/c87d81ab-a9f8-4fa8-abd0-9298fbc52568)
 ![Authentication](https://github.com/user-attachments/assets/e3f3f632-66b7-45e3-8ab5-6770a64091a6)
-
-## Notes
-
-- There is no admin role, no task sharing and no assigning tasks to other users,
-  as per the assignment requirements.
-- `.env` files are git-ignored; only `.env.example` files are committed.
