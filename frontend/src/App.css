@@ -223,6 +223,25 @@
   line-height: 1.1;
 }
 
+.trend-chart {
+  min-width: 0;
+  margin-bottom: 30px;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.trend-chart .eyebrow {
+  margin-bottom: 12px;
+}
+
+.trend-chart .recharts-cartesian-axis-tick text {
+  fill: var(--muted);
+  font-size: 11px;
+}
+
 .task-form {
   display: grid;
   gap: 18px;
