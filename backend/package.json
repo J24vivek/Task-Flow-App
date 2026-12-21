@@ -1,8 +1,9 @@
 {
   "name": "todo-backend",
   "version": "1.0.0",
-"description": "Full-stack MERN task management API with JWT auth, input validation, and automated tests",  "main": "server.js",
-"scripts": {
+  "description": "Backend for the TASK MANAGEMENT application",
+  "main": "server.js",
+  "scripts": {
     "start": "node server.js",
     "dev": "nodemon server.js"
   },
