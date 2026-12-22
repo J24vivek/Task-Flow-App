@@ -43,6 +43,41 @@ router.get('/', async (req, res) => {
   }
 });
 
+router.get('/stats/summary', async (req, res) => {
+  try {
+    const tasks = await Task.find({ user: req.userId });
+    const now = new Date();
+
+    const completed = tasks.filter((task) => task.completed).length;
+    const pending = tasks.filter((task) => !task.completed).length;
+    const overdue = tasks.filter(
+      (task) => !task.completed && task.dueDate && new Date(task.dueDate) < now
+    ).length;
+
+    const days = [...Array(7)].map((_, i) => {
+      const day = new Date();
+      day.setDate(day.getDate() - (6 - i));
+      day.setHours(0, 0, 0, 0);
+      return day;
+    });
+
+    const trend = days.map((day) => {
+      const nextDay = new Date(day);
+      nextDay.setDate(nextDay.getDate() + 1);
+      const count = tasks.filter(
+        (task) => task.completed && task.updatedAt >= day && task.updatedAt < nextDay
+      ).length;
+      const month = String(day.getMonth() + 1).padStart(2, '0');
+      const date = String(day.getDate()).padStart(2, '0');
+      return { date: `${month}-${date}`, completed: count };
+    });
+
+    res.json({ completed, pending, overdue, total: tasks.length, trend });
+  } catch (err) {
+    res.status(500).json({ message: 'Server error', error: err.message });
+  }
+});
+
 router.post('/', async (req, res) => {
   const { title, description, priority, dueDate } = req.body;
 

@@ -4,6 +4,7 @@ import TaskForm from '../components/TaskForm';
 import TaskItem from '../components/TaskItem';
 import TaskFilters from '../components/TaskFilters';
 import { useAuth } from '../context/AuthContext';
+import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'recharts';
 
 export default function Dashboard() {
   const { user } = useAuth();
@@ -12,6 +13,8 @@ export default function Dashboard() {
   const [filters, setFilters] = useState({ search: '', status: '', priority: '' });
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [stats, setStats] = useState({ completed: 0, pending: 0, overdue: 0, trend: [] });
+  const [statsError, setStatsError] = useState('');
 
   const fetchTasks = useCallback(async () => {
     setLoading(true);
@@ -36,36 +39,49 @@ export default function Dashboard() {
     }
   }, [filters]);
 
+  const fetchStats = useCallback(async () => {
+    setStatsError('');
+    try {
+      const res = await api.get('/tasks/stats/summary');
+      setStats(res.data);
+    } catch (err) {
+      console.error('Could not load stats', err);
+      setStatsError(err.response?.data?.message || 'Could not load task statistics.');
+    }
+  }, []);
+
   useEffect(() => {
     fetchTasks();
   }, [fetchTasks]);
 
+  useEffect(() => {
+    fetchStats();
+  }, [fetchStats]);
+
   const handleCreate = async (data) => {
     await api.post('/tasks', data);
     fetchTasks();
+    fetchStats();
   };
 
   const handleUpdate = async (data) => {
     await api.put(`/tasks/${editingTask._id}`, data);
     setEditingTask(null);
     fetchTasks();
+    fetchStats();
   };
 
   const handleToggle = async (task) => {
     await api.put(`/tasks/${task._id}`, { completed: !task.completed });
     fetchTasks();
+    fetchStats();
   };
 
   const handleDelete = async (id) => {
     if (!window.confirm('Delete this task?')) return;
     await api.delete(`/tasks/${id}`);
     fetchTasks();
-  };
-
-  const counts = {
-    pending: tasks.filter((t) => !t.completed).length,
-    completed: tasks.filter((t) => t.completed).length,
-    overdue: tasks.filter((t) => !t.completed && t.dueDate && new Date(t.dueDate) < new Date()).length
+    fetchStats();
   };
 
   return (
@@ -87,7 +103,7 @@ export default function Dashboard() {
             </svg>
           </span>
           <span className="stat-label">In progress</span>
-          <span className="stat-value">{counts.pending}</span>
+          <span className="stat-value">{statsError ? '—' : stats.pending}</span>
         </div>
         <div className="summary-card completed-stat">
           <span className="stat-icon" aria-hidden="true">
@@ -96,7 +112,7 @@ export default function Dashboard() {
             </svg>
           </span>
           <span className="stat-label">Completed</span>
-          <span className="stat-value">{counts.completed}</span>
+          <span className="stat-value">{statsError ? '—' : stats.completed}</span>
         </div>
         <div className="summary-card overdue-stat">
           <span className="stat-icon" aria-hidden="true">
@@ -106,8 +122,24 @@ export default function Dashboard() {
             </svg>
           </span>
           <span className="stat-label">Past due</span>
-          <span className="stat-value">{counts.overdue}</span>
+          <span className="stat-value">{statsError ? '—' : stats.overdue}</span>
         </div>
+      </div>
+
+      <div className="trend-chart">
+        <p className="eyebrow">LAST 7 DAYS</p>
+        {statsError ? (
+          <p className="error" role="alert">{statsError}</p>
+        ) : (
+          <ResponsiveContainer width="100%" height={120}>
+            <LineChart data={stats.trend}>
+              <XAxis dataKey="date" />
+              <YAxis allowDecimals={false} />
+              <Tooltip />
+              <Line type="monotone" dataKey="completed" stroke="#22c55e" strokeWidth={2} />
+            </LineChart>
+          </ResponsiveContainer>
+        )}
       </div>
 
       <TaskForm
