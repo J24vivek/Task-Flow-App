@@ -186,8 +186,8 @@ I checked each change by reading the code and running the build and test command
 ### Author
 
 **Name:** Vivek Uttamkumar Jagtap                                                                                          
-**Institute:** PES Modern College of Engg.
-**Email:** vivek_jagtap_comp@moderncoe.edu.in
-**Email:** jagtap24vivek@gmail.com
+**Institute:** PES Modern College of Engg.                                                                                                                                  
+**Email:** vivek_jagtap_comp@moderncoe.edu.in                                                                                                                                      
+**Email:** jagtap24vivek@gmail.com                                                                                                                                  
 
 ---
