@@ -57,14 +57,14 @@ Many to-do applications either lack proper user separation or are too complex fo
 ## System Architecture
 
 ```
-┌──────────────────┐     Axios (JWT in          ┌──────────────────┐     Mongoose     ┌──────────────┐
-│  React Frontend  │ ─── Authorization header) ─▶│  Express API     │ ───────────────▶ │   MongoDB    │
-│  (port 3000)     │                             │  (port 5000)     │                  │              │
-└──────────────────┘                             │  - Routes        │                  └──────────────┘
-                                                 │  - Validation    │
-                                                 │  - Rate limiting │
-                                                 │  - Error handler │
-                                                 └──────────────────┘
+┌──────────────────┐     Axios (JWT in      ┌──────────────────┐     Mongoose    ┌──────────────┐
+│  React Frontend  │ ─── Authorization ─▶  │  Express API     │ ──────────────▶ │   MongoDB    │
+│  (port 3000)     │       header)          │  (port 5000)     │                 │              │
+└──────────────────┘                        │  - Routes        │                 └──────────────┘
+                                            │  - Validation    │
+                                            │  - Rate limiting │
+                                            │  - Error handler │
+                                            └──────────────────┘
 ```
 
 **Request flow :**
@@ -77,14 +77,14 @@ Many to-do applications either lack proper user separation or are too complex fo
 
 ## Setup and Installation
 
-### 1. Clone the repository
+### 1 . Clone the repository
 
 ```bash
 git clone <your-repository-url>
 cd Task-Flow-App
 ```
 
-### 2. Backend setup
+### 2 . Backend setup
 
 ```powershell
 cd backend
@@ -94,7 +94,7 @@ Copy-Item .env.example .env
 
 Open `backend/.env` and set a unique `JWT_SECRET`. If you use MongoDB Atlas, set `MONGO_URI` to your connection string. Keep credentials only in `.env`, never in `.env.example`.
 
-### 3. Frontend setup
+### 3 . Frontend setup
 
 ```powershell
 cd ..\frontend
@@ -154,17 +154,28 @@ By default, tests use `mongodb://127.0.0.1:27017/todoapp_test`. To override this
 ---
 ---
 
-## AI-Assisted Development
+## AI Development Experience
 
 I used **CodeZero**, an AI coding assistant running inside the IDE, throughout the development of this project. I used it to speed up implementation and to verify my work, while I reviewed and decided on the design and the final code. CodeZero worked through chat requests in the project repository, and it ran the build and test commands in the terminal and reported the results back to me. I tracked its work as separate tasks in the Tasks panel, one per feature or fix, so each change could be reviewed on its own.
 
 ### Specific Tasks Completed with CodeZero
 
-1. **Dashboard summary and seven-day trend:** Wired the dashboard summary cards to the `/api/tasks/stats/summary` endpoint and added the seven-day completion chart built with Recharts. I asked it to place the chart above the task form and keep it at a compact height.
-2. **Dashboard task count tracing:** Traced how the In progress, Completed, and Past due counts are calculated, so the totals stay user-wide and don't change with task-list filters.
-3. **Task route validation and summaries:** Added and reviewed validation for task routes and the summary logic that feeds the dashboard.
-4. **Server bootstrap split for testing:** Separated the Express app setup from the server startup so that Supertest can import the app without starting a live server.
-5. **API endpoint tests and build verification:** Added backend API endpoint tests, then ran the frontend build and test commands. The build succeeded. The frontend test command reported that no frontend tests were found, which is recorded as a planned improvement.
+1. **Dashboard summary and seven-day trend:**
+   Wired the dashboard summary cards to the `/api/tasks/stats/summary` endpoint and added the seven-day completion chart built with Recharts. I asked it to place the chart above the task form and keep it at a compact height.
+   
+3. **Dashboard task count tracing:**
+   Traced how the In progress, Completed, and Past due counts are calculated, so the totals stay user-wide and don't change with task-list filters.
+
+5. **Task route validation and summaries:**
+   Added and reviewed validation for task routes and the summary logic that feeds the dashboard.
+
+7. **Server bootstrap split for testing:**
+   Separated the Express app setup from the server startup so that Supertest can import the app without starting a live server.
+
+9. **API endpoint tests and build verification:**
+    Added backend API endpoint tests, then ran the frontend build and test commands. The build succeeded. The frontend test command reported that no frontend tests were found, which is
+   recorded as a planned improvement.
+
 
 ### Review Process
 
@@ -172,11 +183,11 @@ I checked each change by reading the code and running the build and test command
 
 ---
 
-## Author
+### Author
 
-**Name:** Vivek Uttamkumar Jagtap
-**Institute:** [PES Modern College of Engg.]
-**Email:** [vivek_jagtap_comp@moderncoe.edu.in]
-**Email:** [jagtap24vivek@gmail.com]
+**Name:** Vivek Uttamkumar Jagtap                                                                                          
+**Institute:** PES Modern College of Engg.
+**Email:** vivek_jagtap_comp@moderncoe.edu.in
+**Email:** jagtap24vivek@gmail.com
 
 ---
