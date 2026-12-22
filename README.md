@@ -1,9 +1,8 @@
-# Task Flow: Personal To-Do App
+# Task Flow : Personal To-Do App
 
 Task Flow is a multi-user task manager for planning, prioritizing, and tracking personal work. Each account can only view and manage its own tasks. The project is a full-stack web application built with React on the frontend, Express and MongoDB on the backend, and JWT-based authentication.
 
 ---
-
 ## Project Overview
 
 Many to-do applications either lack proper user separation or are too complex for personal use. Task Flow focuses on:
@@ -45,19 +44,19 @@ Many to-do applications either lack proper user separation or are too complex fo
 
 ## Technology Stack
 
-| Layer          | Technologies                                                             |
-|----------------|---------------------------------------------------------------------------|
-| Frontend       | React, React Router, Axios, Recharts                                       |
-| Backend        | Node.js, Express, Mongoose, express-validator, helmet, express-rate-limit  |
-| Database       | MongoDB (local instance or MongoDB Atlas)                                 |
-| Authentication | JSON Web Tokens (JWT), bcryptjs                                           |
-| Testing        | Jest, Supertest                                                           |
+| Layer          | Technologies                                                        |
+|----------------|---------------------------------------------------------------------|
+| Frontend       | React, React Router, Axios, Recharts                                |
+| Backend        | Node.js, Express, Mongoose, express-validator, helmet, express-rate-limit |
+| Database       | MongoDB (local instance or MongoDB Atlas)                           |
+| Authentication | JSON Web Tokens (JWT), bcryptjs                                     |
+| Testing        | Jest, Supertest                                                     |
 
 ---
 
 ## System Architecture
 
-```text
+```
 ┌──────────────────┐     Axios (JWT in          ┌──────────────────┐     Mongoose     ┌──────────────┐
 │  React Frontend  │ ─── Authorization header) ─▶│  Express API     │ ───────────────▶ │   MongoDB    │
 │  (port 3000)     │                             │  (port 5000)     │                  │              │
@@ -68,7 +67,7 @@ Many to-do applications either lack proper user separation or are too complex fo
                                                  └──────────────────┘
 ```
 
-**Request flow:**
+**Request flow :**
 1. The React frontend sends requests through Axios, attaching the JWT in the `Authorization: Bearer <token>` header.
 2. Express applies security middleware (Helmet, rate limiting) and validates input with express-validator.
 3. The route handler calls Mongoose models. Every task query includes the authenticated user's ID, so users cannot read or modify other users' data.
@@ -102,14 +101,13 @@ cd ..\frontend
 npm install
 Copy-Item .env.example .env
 ```
-
 ---
 
 ## Running the Application
 
 Start MongoDB first (local service or Atlas connection).
 
-**Terminal 1: backend**
+**Terminal 1 : backend**
 
 ```powershell
 cd backend
@@ -118,7 +116,7 @@ npm run dev
 
 The API runs at `http://localhost:5000`.
 
-**Terminal 2: frontend**
+**Terminal 2 : frontend**
 
 ```powershell
 cd frontend
@@ -141,6 +139,8 @@ npm test
 By default, tests use `mongodb://127.0.0.1:27017/todoapp_test`. To override this, set `TEST_MONGO_URI` to a dedicated database whose name ends in `test`. The integration suite drops that database during cleanup, so never point it at production or development data.
 
 ---
+---
+
 ## Screenshots
 
 <img width="1263" height="647" alt="Screenshot 2026-12-22 060330" src="https://github.com/user-attachments/assets/1c8c7a17-5334-4148-8230-9c8f7895c8eb" />
@@ -150,16 +150,33 @@ By default, tests use `mongodb://127.0.0.1:27017/todoapp_test`. To override this
 <img width="1026" height="514" alt="image" src="https://github.com/user-attachments/assets/7e52511f-66e7-4c10-902e-2c3199e8d494" />
 <img width="1016" height="572" alt="Screenshot 2026-12-22 061241" src="https://github.com/user-attachments/assets/4f1d8c59-1df3-4e28-a6b3-2f0ad89c51b3" />
 
+
+---
+---
+
+## AI-Assisted Development
+
+I used **CodeZero**, an AI coding assistant running inside the IDE, throughout the development of this project. I used it to speed up implementation and to verify my work, while I reviewed and decided on the design and the final code. CodeZero worked through chat requests in the project repository, and it ran the build and test commands in the terminal and reported the results back to me. I tracked its work as separate tasks in the Tasks panel, one per feature or fix, so each change could be reviewed on its own.
+
+### Specific Tasks Completed with CodeZero
+
+1. **Dashboard summary and seven-day trend:** Wired the dashboard summary cards to the `/api/tasks/stats/summary` endpoint and added the seven-day completion chart built with Recharts. I asked it to place the chart above the task form and keep it at a compact height.
+2. **Dashboard task count tracing:** Traced how the In progress, Completed, and Past due counts are calculated, so the totals stay user-wide and don't change with task-list filters.
+3. **Task route validation and summaries:** Added and reviewed validation for task routes and the summary logic that feeds the dashboard.
+4. **Server bootstrap split for testing:** Separated the Express app setup from the server startup so that Supertest can import the app without starting a live server.
+5. **API endpoint tests and build verification:** Added backend API endpoint tests, then ran the frontend build and test commands. The build succeeded. The frontend test command reported that no frontend tests were found, which is recorded as a planned improvement.
+
+### Review Process
+
+I checked each change by reading the code and running the build and test commands before committing. I committed the changes to Git in separate branches and reviewed the diff before merging.
+
 ---
 
 ## Author
 
 **Name:** Vivek Uttamkumar Jagtap
-
 **Institute:** [PES Modern College of Engg.]
-
 **Email:** [vivek_jagtap_comp@moderncoe.edu.in]
-
 **Email:** [jagtap24vivek@gmail.com]
 
 ---
