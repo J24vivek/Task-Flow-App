@@ -3,6 +3,7 @@
 Task Flow is a multi-user task manager for planning, prioritizing, and tracking personal work. Each account can only view and manage its own tasks. The project is a full-stack web application built with React on the frontend, Express and MongoDB on the backend, and JWT-based authentication.
 
 ---
+
 ## Project Overview
 
 Many to-do applications either lack proper user separation or are too complex for personal use. Task Flow focuses on:
@@ -44,19 +45,19 @@ Many to-do applications either lack proper user separation or are too complex fo
 
 ## Technology Stack
 
-| Layer          | Technologies                                                        |
-|----------------|---------------------------------------------------------------------|
-| Frontend       | React, React Router, Axios, Recharts                                |
-| Backend        | Node.js, Express, Mongoose, express-validator, helmet, express-rate-limit |
-| Database       | MongoDB (local instance or MongoDB Atlas)                           |
-| Authentication | JSON Web Tokens (JWT), bcryptjs                                     |
-| Testing        | Jest, Supertest                                                     |
+| Layer          | Technologies                                                             |
+|----------------|---------------------------------------------------------------------------|
+| Frontend       | React, React Router, Axios, Recharts                                       |
+| Backend        | Node.js, Express, Mongoose, express-validator, helmet, express-rate-limit  |
+| Database       | MongoDB (local instance or MongoDB Atlas)                                 |
+| Authentication | JSON Web Tokens (JWT), bcryptjs                                           |
+| Testing        | Jest, Supertest                                                           |
 
 ---
 
 ## System Architecture
 
-```
+```text
 ┌──────────────────┐     Axios (JWT in          ┌──────────────────┐     Mongoose     ┌──────────────┐
 │  React Frontend  │ ─── Authorization header) ─▶│  Express API     │ ───────────────▶ │   MongoDB    │
 │  (port 3000)     │                             │  (port 5000)     │                  │              │
@@ -101,6 +102,7 @@ cd ..\frontend
 npm install
 Copy-Item .env.example .env
 ```
+
 ---
 
 ## Running the Application
@@ -139,8 +141,6 @@ npm test
 By default, tests use `mongodb://127.0.0.1:27017/todoapp_test`. To override this, set `TEST_MONGO_URI` to a dedicated database whose name ends in `test`. The integration suite drops that database during cleanup, so never point it at production or development data.
 
 ---
----
-
 ## Screenshots
 
 <img width="1263" height="647" alt="Screenshot 2026-12-22 060330" src="https://github.com/user-attachments/assets/1c8c7a17-5334-4148-8230-9c8f7895c8eb" />
@@ -150,20 +150,16 @@ By default, tests use `mongodb://127.0.0.1:27017/todoapp_test`. To override this
 <img width="1026" height="514" alt="image" src="https://github.com/user-attachments/assets/7e52511f-66e7-4c10-902e-2c3199e8d494" />
 <img width="1016" height="572" alt="Screenshot 2026-12-22 061241" src="https://github.com/user-attachments/assets/4f1d8c59-1df3-4e28-a6b3-2f0ad89c51b3" />
 
-
-
-
-
-
-
----
 ---
 
 ## Author
 
 **Name:** Vivek Uttamkumar Jagtap
+
 **Institute:** [PES Modern College of Engg.]
+
 **Email:** [vivek_jagtap_comp@moderncoe.edu.in]
+
 **Email:** [jagtap24vivek@gmail.com]
 
 ---
