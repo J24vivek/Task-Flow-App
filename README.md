@@ -1,4 +1,4 @@
-# Task Flow : Personal To-Do App
+# Task Flow (Daymark) : Personal Planner App
 
 Task Flow is a multi-user task manager for planning, prioritizing, and tracking personal work. Each account can only view and manage its own tasks. The project is a full-stack web application built with React on the frontend, Express and MongoDB on the backend, and JWT-based authentication.
 
