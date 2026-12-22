@@ -75,71 +75,6 @@ Many to-do applications either lack proper user separation or are too complex fo
 
 ---
 
-## Project Structure
-
-```
-Task-Flow-App/
-├── backend/
-│   ├── config/
-│   │   └── db.js                # MongoDB connection setup
-│   ├── middleware/
-│   │   ├── auth.js              # JWT verification; attaches req.user
-│   │   └── errorHandler.js      # Centralized error-handling middleware
-│   ├── models/
-│   │   ├── User.js              # User schema (name, email, hashed password)
-│   │   └── Task.js              # Task schema (title, description, priority, dueDate, completed, owner)
-│   ├── routes/
-│   │   ├── auth.js              # Register and login
-│   │   ├── users.js             # Profile and password management
-│   │   └── tasks.js             # Task CRUD, search, filters, and statistics
-│   ├── tests/                   # Jest and Supertest integration tests
-│   ├── .env.example             # Environment variable template (no secrets)
-│   ├── .gitignore
-│   ├── package.json
-│   └── server.js                # Application entry point
-├── frontend/
-│   ├── public/
-│   ├── src/
-│   │   ├── components/          # Reusable UI components
-│   │   ├── pages/               # Dashboard, login, register, and settings pages
-│   │   ├── services/            # Axios API client
-│   │   └── App.js               # Routing and app shell
-│   ├── .env.example
-│   └── package.json
-└── README.md
-```
-
----
-
-## Data Models
-
-### User
-
-| Field      | Type     | Description                                 |
-|------------|----------|---------------------------------------------|
-| `_id`      | ObjectId | Unique identifier                           |
-| `name`     | String   | Display name                                |
-| `email`    | String   | Unique, valid email address                 |
-| `password` | String   | bcrypt hash (never stored or returned as plain text) |
-| `createdAt`| Date     | Automatically generated                     |
-| `updatedAt`| Date     | Automatically generated                     |
-
-### Task
-
-| Field         | Type     | Description                                      |
-|---------------|----------|--------------------------------------------------|
-| `_id`         | ObjectId | Unique identifier                                |
-| `user`        | ObjectId | Reference to the owning user (enforces ownership)|
-| `title`       | String   | Required                                         |
-| `description` | String   | Optional details                                 |
-| `priority`    | String   | `low`, `medium`, or `high`                       |
-| `dueDate`     | Date     | Optional deadline                                |
-| `completed`   | Boolean  | Completion status                                |
-| `createdAt`   | Date     | Automatically generated                          |
-| `updatedAt`   | Date     | Automatically generated                          |
-
----
-
 ## Setup and Installation
 
 ### 1. Clone the repository
@@ -208,17 +143,18 @@ By default, tests use `mongodb://127.0.0.1:27017/todoapp_test`. To override this
 
 ## Screenshots
 
-**Dashboard: unfiltered task totals and seven-day completion trend**
+<img width="1263" height="647" alt="Screenshot 2026-12-22 060330" src="https://github.com/user-attachments/assets/1c8c7a17-5334-4148-8230-9c8f7895c8eb" />
+<img width="1261" height="643" alt="Screenshot 2026-12-22 055955" src="https://github.com/user-attachments/assets/4ead523d-75c3-45dc-90cc-9f85d1faffd2" />
+<img width="1252" height="645" alt="Screenshot 2026-12-22 060050" src="https://github.com/user-attachments/assets/889d14f0-0998-4544-8d28-73c43813d5ff" />
+<img width="1262" height="647" alt="Screenshot 2026-12-22 060223" src="https://github.com/user-attachments/assets/9fd53111-ce2a-42ab-a325-b0101b3e7170" />
+<img width="1026" height="514" alt="image" src="https://github.com/user-attachments/assets/7e52511f-66e7-4c10-902e-2c3199e8d494" />
+<img width="1016" height="572" alt="Screenshot 2026-12-22 061241" src="https://github.com/user-attachments/assets/4f1d8c59-1df3-4e28-a6b3-2f0ad89c51b3" />
 
-![Dashboard overview](screenshots/dashboard-overview.png)
 
-**Seven-day completion trend with tooltip**
 
-![Seven-day trend](screenshots/dashboard-trend.png)
 
-**Quick capture form for creating a task**
 
-![Quick capture form](screenshots/quick-capture.png)
+
 
 ---
 ---
